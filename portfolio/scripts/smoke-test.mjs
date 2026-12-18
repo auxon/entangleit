@@ -31,6 +31,7 @@ const MOUNTS = [
   "pocketpets",
   "bitcoinzip",
   "vibecoded",
+  "mechanotech",
 ];
 
 async function get(path) {

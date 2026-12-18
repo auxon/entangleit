@@ -277,6 +277,19 @@ export const APP_ROUTES = [
     links: [{ href: "/ASLTutor/", label: "Open ASLTutor" }],
     sitemap: { priority: 0.5, changefreq: "monthly" },
   },
+  {
+    path: "/mechanotech/",
+    type: "game",
+    name: "Mechanotech",
+    title: "Mechanotech — assemble machines and prove them",
+    description:
+      "A 3D machine-building proving ground. Assemble gears, engines, and batteries, then drive the result under physics.",
+    og: "/og-card.png",
+    summary:
+      "Mechanotech is a playable 3D workshop: bolt a machine together, fuel it, and run it on the proving ground.",
+    links: [{ href: "/mechanotech/", label: "Play Mechanotech" }],
+    sitemap: { priority: 0.6, changefreq: "monthly" },
+  },
 ];
 
 /** Strip keys the worker map doesn't need. */
@@ -321,13 +334,14 @@ export function jsonLdFor(route) {
         publisher: ORG,
       };
     case "app":
+    case "game":
       return {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         name: route.name ?? route.title,
         url,
         description: route.description,
-        applicationCategory: "DeveloperApplication",
+        applicationCategory: route.type === "game" ? "GameApplication" : "DeveloperApplication",
         operatingSystem: "Web",
         publisher: ORG,
       };

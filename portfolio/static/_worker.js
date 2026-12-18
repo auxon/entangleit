@@ -3,7 +3,7 @@
  *
  * Single routing authority. SPA/app mounts:
  *  /ASLTutor/* (SignFlow) · /vibecoded/* · /x402market/* · /agentpay/*
- *  /bitcoinzip/* · /wot/* · /gachago/*
+ *  /bitcoinzip/* · /wot/* · /gachago/* · /mechanotech/*
  * Game backends (/wot/ws|health|auth, /gachago/api) proxy to service
  * bindings (WOT_API, GACHAGO_API) configured on the Pages project.
  * /satsbridge is offline pending regulatory review (410 Gone).
@@ -625,6 +625,26 @@ export default {
     }
     if (pathname.startsWith("/agentpay/")) {
       return serveWithin(request, env, url, meta, true, "/agentpay/index.html");
+    }
+
+    // Built game lives in static/mechanotech (Vite base /mechanotech/).
+    // Pass this meta directly: metaFor falls back to the homepage route
+    // until build-content injects the app route, and that rewrite would
+    // replace the game title.
+    const mechanotechMeta = {
+      path: "/mechanotech/",
+      title: "Mechanotech — assemble machines and prove them",
+      description:
+        "A 3D machine-building proving ground. Assemble gears, engines, and batteries, then drive the result under physics.",
+      summary:
+        "Mechanotech is a playable 3D workshop: bolt a machine together, fuel it, and run it on the proving ground.",
+      links: [{ href: "/", label: "EntangleIT" }],
+    };
+    if (pathname === "/mechanotech" || pathname === "/mechanotech/") {
+      return serveWithin(request, env, url, mechanotechMeta, false, "/mechanotech/index.html");
+    }
+    if (pathname.startsWith("/mechanotech/")) {
+      return serveWithin(request, env, url, mechanotechMeta, true, "/mechanotech/index.html");
     }
 
     if (pathname === "/bitcoinzip" || pathname === "/bitcoinzip/") {

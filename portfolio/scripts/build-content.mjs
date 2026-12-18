@@ -382,7 +382,7 @@ const sitemapRoutes = [
 writeFileSync(join(outDir, "sitemap.xml"), sitemapXml(sitemapRoutes));
 
 // llms.txt
-const productLines = APP_ROUTES.filter((r) => r.type === "app")
+const productLines = APP_ROUTES.filter((r) => r.type === "app" || r.type === "game")
   .map((r) => `- [${r.name}](${SITE}${r.path}): ${r.description}`)
   .join("\n");
 const serviceLines = APP_ROUTES.filter((r) => r.type === "factory")
